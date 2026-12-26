@@ -8,7 +8,11 @@ class Solution {
         for(int i=0;i<nums.length;i++){
             prefix = prefix+nums[i];
             
-            int rem = ((prefix % k) + k) % k; // normal mode hanle only +ve number not negative so to convert +ve we take this formula 
+            // int rem = ((prefix % k) + k) % k; // normal mode hanle only +ve number not negative so to convert +ve we take this formula 
+            int rem = prefix % k;
+            if(rem < 0){
+                rem = rem +k;
+            }
             if(hm.containsKey(rem)){
                 count = count + hm.get(rem);
             }
